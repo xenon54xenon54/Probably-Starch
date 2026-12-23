@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Manifest>
+  <ID>Probably-Starch</ID>
+  <Name>Probably Starch</Name>
+  <Author>Xenon54xenon54</Author>
+  <ModVersion>1.0</ModVersion>
+  <Description>Original concept and design courtesy of @Astrolabe from the Probably Stolen Discord.</Description>
+  <GameVersions>
+    <Version>1.0.0</Version>
+  </GameVersions>
+  <Prerequisites />
+  <Assemblies>
+    <Assembly>Probably-Starch.dll</Assembly>
+  </Assemblies>
+  <Capabilities />
+</Manifest>
