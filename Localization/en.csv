@@ -1,9 +1,9 @@
 # en.csv
-name_lower_level_junk_chemist,Lower Levels Junk Chemist
+name_ll_junk_chemist,Lower Levels Junk Chemist
 dialog_ll_junk_chemist_1,Fresh batch, you won't find...
 dialog_ll_junk_chemist_2,Well, I guess you probably could find purer elsewhere.
 dialog_ll_junk_chemist_3,But I've got a lot of it! And I'll take any chemical supplies you have.
-name_upper_level_junk_pharma,Upper Levels Junk Chemist
+name_ul_junk_pharma,Upper Levels Junk Chemist
 dialog_ul_junk_pharma_1,Hospital surplus. These drugs don't meet our strict purity standards.
 name_black_market_cook,Black Market Cook
 dialogue_black_market_cook_1,Wanna check out my stuff?

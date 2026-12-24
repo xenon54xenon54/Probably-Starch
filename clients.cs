@@ -20,7 +20,7 @@ namespace Probably_Starch
             StoreClient storeClient = new()
             {
                 identifier = "lowerLevelJunkChemist",
-                displayName = ModHelper.GetLocalized("Probably-Starch", "name_lower_level_junk_chemist"),
+                displayName = ModHelper.GetLocalized("Probably-Starch", "name_ll_junk_chemist"),
                 spriteName = SpriteDict.GetRandomScientistSpriteName(),
                 clientFaction = "FACTION_LOWER_LEVEL",
                 clientIntent = StoreClient.ClientIntent.SELLNBUY
@@ -67,7 +67,7 @@ namespace Probably_Starch
             StoreClient storeClient = new()
             {
                 identifier = "upperLevelJunkPharmacist",
-                displayName = ModHelper.GetLocalized("Probably-Starch", "name_upper_level_junk_pharma"),
+                displayName = ModHelper.GetLocalized("Probably-Starch", "name_ul_junk_pharma"),
                 spriteName = SpriteDict.GetRandomScientistSpriteName(),
                 clientFaction = "FACTION_UPPER_LEVEL",
                 clientIntent = StoreClient.ClientIntent.SELL
