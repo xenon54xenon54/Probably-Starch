@@ -1,7 +1,19 @@
 namespace Probably_Starch
 {
-    public class Clients
+    public static class Clients
     {
+        // This mostly works, but the items seem to get dumped on the counter before the dialog is done.
+        // Not certain if that's intended behavior. But it's much cleaner looking, at least.
+        public static Dialogue SetDialog(this Dialogue dialog, string dn, string id, int lineCount)
+        {
+            for (int i = 1; i <= lineCount; i++)
+            {
+                dialog = dialog
+                    .SetText(dn, ModHelper.GetLocalized("Probably-Starch", $"{id}_{i}"));
+                if (i < lineCount) dialog = dialog.NextDialogue(); // should prevent trailing NextDialogue()'s
+            }
+            return dialog;
+        }
         public static StoreClient CreateLowerLevelJunkChemist(bool carryContraband = true)
         {
             // Base NPC is the LL chemist.
@@ -15,10 +27,8 @@ namespace Probably_Starch
             };
             storeClient.SetBudget(75, 125);
             storeClient.SetWholesale(-RNG.GetRandomInt(15, 25)); // This might need nerfing, considering the discount from low-quality chems is already high.
-            storeClient.mainDialogue.SetText(storeClient.displayName, ModHelper.GetLocalized("Probably-Starch", "dialog_ll_junk_chemist_1")).NextDialogue().SetText(storeClient.displayName, ModHelper.GetLocalized("Probably-Starch", "dialog_ll_junk_chemist_2"))
-                .NextDialogue()
-                .SetText(storeClient.displayName, ModHelper.GetLocalized("Probably-Starch", "dialog_ll_junk_chemist_3"))
-                .SetEndAction(() =>
+            SetDialog(storeClient.mainDialogue, storeClient.displayName, "dialog_ll_junk_chemist", 3);
+            storeClient.mainDialogue.SetEndAction(() =>
                 {
                     // "Lower levels chemist: sells caffeine pills, birth control pills, dream dust. mostly cut product, some junk grade"
                     // I'll interpret "mostly..., some ..." to mean a 3:1 ratio. Since vanilla purity sampling is uniform over the specified
@@ -63,8 +73,8 @@ namespace Probably_Starch
                 clientIntent = StoreClient.ClientIntent.SELL
             };
             storeClient.SetWholesale(15);
-            storeClient.mainDialogue.SetText(storeClient.displayName, ModHelper.GetLocalized("Probably-Starch", "dialog_ul_junk_pharma_1"))
-                .SetEndAction(() =>
+            SetDialog(storeClient.mainDialogue, storeClient.displayName, "dialog_ul_junk_pharma", 1);
+            storeClient.mainDialogue.SetEndAction(() =>
                 {
                     if (PlayerStore.Instance.isInjectorIntroduced && !OutOfStockSignHelper.IsInspectableKindTurnedAway("inspectable_injector") && RNG.Roll(50))
                     {
@@ -111,12 +121,8 @@ namespace Probably_Starch
             };
             storeClient.SetBudget(75, 125);
             storeClient.SetWholesale(15);
-            storeClient.mainDialogue.SetText(storeClient.displayName, ModHelper.GetLocalized("Probably-Starch", "dialogue_black_market_cook_1"))
-                .NextDialogue()
-                .SetText(storeClient.displayName, ModHelper.GetLocalized("Probably-Starch", "dialogue_black_market_cook_2"))
-                .NextDialogue()
-                .SetText(storeClient.displayName, ModHelper.GetLocalized("Probably-Starch", "dialogue_black_market_cook_3"))
-                .SetEndAction(() =>
+            SetDialog(storeClient.mainDialogue, storeClient.displayName, "dialogue_black_market_cook", 3);
+            storeClient.mainDialogue.SetEndAction(() =>
                 {
                     if (PlayerStore.Instance.isInjectorIntroduced && !OutOfStockSignHelper.IsInspectableKindTurnedAway("inspectable_injector") && RNG.Roll(50))
                     {
@@ -166,10 +172,8 @@ namespace Probably_Starch
                 clientIntent = StoreClient.ClientIntent.SELL
             };
             storeClient.SetWholesale(20 + (StoreReputation.GetRevReputation() - 40) / 4); // vanilla revolution discount
-            storeClient.mainDialogue.SetText(storeClient.displayName, ModHelper.GetLocalized("Probably-Starch", "dialogue_rev_poisoner_1"))
-                .NextDialogue()
-                .SetText(storeClient.displayName, ModHelper.GetLocalized("Probably-Starch", "dialogue_rev_poisoner_2"))
-                .SetEndAction(() =>
+            SetDialog(storeClient.mainDialogue, storeClient.displayName, "dialogue_rev_poisoner", 2);
+            storeClient.mainDialogue.SetEndAction(() =>
                 {
                     // "mostly cut product, some junk or starch grade": Big range. I'll just set the interval to [30,60] and call it a day.
                     int minPurity = 30;
