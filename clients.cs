@@ -14,20 +14,25 @@ namespace Probably_Starch
             }
             return dialog;
         }
+
+        public static string GetDisplayName(string id) => ModHelper.GetLocalized("Probably-Starch", $"name_{id}");
+        public static string GetDialog(string id) => $"dialog_{id}";
+
         public static StoreClient CreateLowerLevelJunkChemist(bool carryContraband = true)
         {
             // Base NPC is the LL chemist.
+            string id = "ll_junk_chemist";
             StoreClient storeClient = new()
             {
                 identifier = "lowerLevelJunkChemist",
-                displayName = ModHelper.GetLocalized("Probably-Starch", "name_ll_junk_chemist"),
+                displayName = GetDisplayName(id),
                 spriteName = SpriteDict.GetRandomScientistSpriteName(),
                 clientFaction = "FACTION_LOWER_LEVEL",
                 clientIntent = StoreClient.ClientIntent.SELLNBUY
             };
             storeClient.SetBudget(75, 125);
             storeClient.SetWholesale(-RNG.GetRandomInt(15, 25)); // This might need nerfing, considering the discount from low-quality chems is already high.
-            SetDialog(storeClient.mainDialogue, storeClient.displayName, "dialog_ll_junk_chemist", 3);
+            SetDialog(storeClient.mainDialogue, storeClient.displayName, GetDialog(id), 3);
             storeClient.mainDialogue.SetEndAction(() =>
                 {
                     // "Lower levels chemist: sells caffeine pills, birth control pills, dream dust. mostly cut product, some junk grade"
@@ -52,7 +57,7 @@ namespace Probably_Starch
                     } while (tock); // inner loop runs twice. dw about it kitten
                 });
             storeClient.AddBasicDialog();
-            storeClient.clientBuyingTagList.Add("CHEMICAL_SUPPLIES");
+            storeClient.clientBuyingTagList.Add("CHEMICAL_SUPPLIES"); // IDK if this line can be moved safely.
             storeClient.CompleteClientCreation();
             return storeClient;
         }
@@ -64,16 +69,17 @@ namespace Probably_Starch
         public static StoreClient CreateUpperLevelJunkPharmacist()
         {
             // Base NPC is the Shady (UL) Pharmacist.
+            string id = "ul_junk_pharma";
             StoreClient storeClient = new()
             {
                 identifier = "upperLevelJunkPharmacist",
-                displayName = ModHelper.GetLocalized("Probably-Starch", "name_ul_junk_pharma"),
+                displayName = GetDisplayName(id),
                 spriteName = SpriteDict.GetRandomScientistSpriteName(),
                 clientFaction = "FACTION_UPPER_LEVEL",
                 clientIntent = StoreClient.ClientIntent.SELL
             };
             storeClient.SetWholesale(15);
-            SetDialog(storeClient.mainDialogue, storeClient.displayName, "dialog_ul_junk_pharma", 1);
+            SetDialog(storeClient.mainDialogue, storeClient.displayName, GetDialog(id), 1);
             storeClient.mainDialogue.SetEndAction(() =>
                 {
                     if (PlayerStore.Instance.isInjectorIntroduced && !OutOfStockSignHelper.IsInspectableKindTurnedAway("inspectable_injector") && RNG.Roll(50))
@@ -111,17 +117,18 @@ namespace Probably_Starch
         // either Phagimycin or counterfeit Immunivax.
         public static StoreClient CreateBlackMarketCook()
         {
+            string id = "bm_cook";
             StoreClient storeClient = new()
             {
                 identifier = "blackMarketCook",
-                displayName = ModHelper.GetLocalized("Probably-Starch", "name_black_market_cook"),
+                displayName = GetDisplayName(id),
                 spriteName = SpriteDict.GetRandomShadySpriteName(),
                 clientFaction = "FACTION_BLACK_MARKET", // BM is literally in the name.
                 clientIntent = StoreClient.ClientIntent.SELLNBUY
             };
             storeClient.SetBudget(75, 125);
             storeClient.SetWholesale(15);
-            SetDialog(storeClient.mainDialogue, storeClient.displayName, "dialogue_black_market_cook", 3);
+            SetDialog(storeClient.mainDialogue, storeClient.displayName, GetDialog(id), 3);
             storeClient.mainDialogue.SetEndAction(() =>
                 {
                     if (PlayerStore.Instance.isInjectorIntroduced && !OutOfStockSignHelper.IsInspectableKindTurnedAway("inspectable_injector") && RNG.Roll(50))
@@ -163,16 +170,17 @@ namespace Probably_Starch
         // it would be confusing to have a vanilla and a modded version with totally different stocks.
         public static StoreClient CreateRevPoisoner()
         {
+            string id = "rev_poisoner";
             StoreClient storeClient = new()
             {
                 identifier = "revolutionPoisoner",
-                displayName = ModHelper.GetLocalized("Probably-Starch", "name_rev_poisoner"),
+                displayName = GetDisplayName(id),
                 spriteName = SpriteDict.GetRandomRevSpriteName(),
                 clientFaction = "FACTION_REVOLUTION",
                 clientIntent = StoreClient.ClientIntent.SELL
             };
             storeClient.SetWholesale(20 + (StoreReputation.GetRevReputation() - 40) / 4); // vanilla revolution discount
-            SetDialog(storeClient.mainDialogue, storeClient.displayName, "dialogue_rev_poisoner", 2);
+            SetDialog(storeClient.mainDialogue, storeClient.displayName, GetDialog(id), 2);
             storeClient.mainDialogue.SetEndAction(() =>
                 {
                     // "mostly cut product, some junk or starch grade": Big range. I'll just set the interval to [30,60] and call it a day.
