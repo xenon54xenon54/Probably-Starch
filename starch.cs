@@ -47,21 +47,11 @@
 
         private void OnCustomer(StoreClientManager manager)
         {
-            // Search the items in the showcase for the junk chems sign
-            foreach (GameItem item in EmporiumEntry.Instance.showcaseElement.childItems)
+            // 80% to spawn any one of the four junk chem sellers
+            if (RNG.Roll(80) & ShowcaseHelper.IsShowcaseContainItemById("junk_chem_sign"))
             {
-                if (item.GetDisplayName().Equals("Junk Chems Sign"))
-                {
-                    log.Log("Player owns the junk chems sign!");
-                    manager.AddClient(RNG.GetRandomElement(Clients.JunkClients)());
-                    /*
-                    manager.AddClient(Clients.CreateLowerLevelJunkChemist());
-                    manager.AddClient(Clients.CreateUpperLevelJunkPharmacist());
-                    manager.AddClient(Clients.CreateBlackMarketCook());
-                    manager.AddClient(Clients.CreateRevPoisoner());
-                    */
-                    break;
-                }
+                log.Log("Sending in a junk chem seller...");
+                manager.AddClient(RNG.GetRandomElement(Clients.JunkClients)());
             }
         }
         /*
