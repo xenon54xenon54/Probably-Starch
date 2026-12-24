@@ -20,10 +20,9 @@ namespace Probably_Starch
         public static StoreClient CreateLowerLevelJunkChemist(bool carryContraband = true)
         {
             // Base NPC is the LL chemist.
-            string id = "ll_junk_chemist";
             StoreClient storeClient = new()
             {
-                identifier = id,
+                identifier = "ll_junk_chemist",
                 spriteName = SpriteDict.GetRandomScientistSpriteName(),
                 clientFaction = "FACTION_LOWER_LEVEL",
                 clientIntent = StoreClient.ClientIntent.SELLNBUY
@@ -68,10 +67,9 @@ namespace Probably_Starch
         public static StoreClient CreateUpperLevelJunkPharmacist()
         {
             // Base NPC is the Shady (UL) Pharmacist.
-            string id = "ul_junk_pharma";
             StoreClient storeClient = new()
             {
-                identifier = id,
+                identifier = "ul_junk_pharma",
                 spriteName = SpriteDict.GetRandomScientistSpriteName(),
                 clientFaction = "FACTION_UPPER_LEVEL",
                 clientIntent = StoreClient.ClientIntent.SELL
@@ -116,10 +114,9 @@ namespace Probably_Starch
         // either Phagimycin or counterfeit Immunivax.
         public static StoreClient CreateBlackMarketCook()
         {
-            string id = "bm_cook";
             StoreClient storeClient = new()
             {
-                identifier = id,
+                identifier = "bm_cook",
                 spriteName = SpriteDict.GetRandomShadySpriteName(),
                 clientFaction = "FACTION_BLACK_MARKET", // BM is literally in the name.
                 clientIntent = StoreClient.ClientIntent.SELLNBUY
@@ -169,10 +166,9 @@ namespace Probably_Starch
         // it would be confusing to have a vanilla and a modded version with totally different stocks.
         public static StoreClient CreateRevPoisoner()
         {
-            string id = "rev_poisoner";
             StoreClient storeClient = new()
             {
-                identifier = id,
+                identifier = "rev_poisoner",
                 spriteName = SpriteDict.GetRandomRevSpriteName(),
                 clientFaction = "FACTION_REVOLUTION",
                 clientIntent = StoreClient.ClientIntent.SELL
