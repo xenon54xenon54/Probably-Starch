@@ -1,7 +1,17 @@
+using System;
+using System.Collections.Generic;
+
 namespace Probably_Starch
 {
     public static class Clients
     {
+        public static readonly List<Func<StoreClient>> JunkClients = new()
+        {
+            () => CreateLowerLevelJunkChemist(),
+            CreateUpperLevelJunkPharmacist,
+            CreateBlackMarketCook,
+            CreateRevPoisoner,
+        };
         // Besides clients showing stock during their initial spiel, seems to work fine.
         public static void SetDialog(StoreClient cl, int lineCount)
         {
