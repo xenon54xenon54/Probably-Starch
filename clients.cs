@@ -109,6 +109,7 @@ namespace Probably_Starch
                 clientFaction = "FACTION_BLACK_MARKET", // BM is literally in the name.
                 clientIntent = StoreClient.ClientIntent.SELLNBUY
             };
+            storeClient.SetBudget(75, 125);
             storeClient.SetWholesale(15);
             storeClient.mainDialogue.SetText(storeClient.displayName, ModHelper.GetLocalized("Probably-Starch", "dialogue_black_market_cook_1"))
                 .NextDialogue()
@@ -177,7 +178,6 @@ namespace Probably_Starch
                     int q = 2 + (StoreStation.GetDayCounter() / 20);
                     // Purity is awful, but I tried doubling, and then it feels like too much (118cr wholesale base).
                     // I'll leave it alone for now.
-                    // q *= 2;
                     bool tock = false;
                     do
                     {
