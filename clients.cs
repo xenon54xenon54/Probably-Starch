@@ -4,7 +4,7 @@ namespace Probably_Starch
     {
         // This mostly works, but the items seem to get dumped on the counter before the dialog is done.
         // Not certain if that's intended behavior. But it's much cleaner looking, at least.
-        public static Dialogue SetDialog(this Dialogue dialog, string dn, string id, int lineCount)
+        public static void SetDialog(this Dialogue dialog, string dn, string id, int lineCount)
         {
             for (int i = 1; i <= lineCount; i++)
             {
@@ -12,10 +12,9 @@ namespace Probably_Starch
                     .SetText(dn, ModHelper.GetLocalized("Probably-Starch", $"{id}_{i}"));
                 if (i < lineCount) dialog = dialog.NextDialogue(); // should prevent trailing NextDialogue()'s
             }
-            return dialog;
         }
 
-        public static string GetDisplayName(string id) => ModHelper.GetLocalized("Probably-Starch", $"name_{id}");
+        public static void SetDisplayName(StoreClient cl) => cl.displayName = ModHelper.GetLocalized("Probably-Starch", $"name_{cl.identifier}");
         public static string GetDialog(string id) => $"dialog_{id}";
 
         public static StoreClient CreateLowerLevelJunkChemist(bool carryContraband = true)
@@ -25,14 +24,14 @@ namespace Probably_Starch
             StoreClient storeClient = new()
             {
                 identifier = id,
-                displayName = GetDisplayName(id),
                 spriteName = SpriteDict.GetRandomScientistSpriteName(),
                 clientFaction = "FACTION_LOWER_LEVEL",
                 clientIntent = StoreClient.ClientIntent.SELLNBUY
             };
+            SetDisplayName(storeClient);
             storeClient.SetBudget(75, 125);
             storeClient.SetWholesale(-RNG.GetRandomInt(15, 25)); // This might need nerfing, considering the discount from low-quality chems is already high.
-            SetDialog(storeClient.mainDialogue, storeClient.displayName, GetDialog(id), 3);
+            SetDialog(storeClient.mainDialogue, storeClient.displayName, GetDialog(storeClient.identifier), 3);
             storeClient.mainDialogue.SetEndAction(() =>
                 {
                     // "Lower levels chemist: sells caffeine pills, birth control pills, dream dust. mostly cut product, some junk grade"
@@ -73,13 +72,13 @@ namespace Probably_Starch
             StoreClient storeClient = new()
             {
                 identifier = id,
-                displayName = GetDisplayName(id),
                 spriteName = SpriteDict.GetRandomScientistSpriteName(),
                 clientFaction = "FACTION_UPPER_LEVEL",
                 clientIntent = StoreClient.ClientIntent.SELL
             };
+            SetDisplayName(storeClient);
             storeClient.SetWholesale(15);
-            SetDialog(storeClient.mainDialogue, storeClient.displayName, GetDialog(id), 1);
+            SetDialog(storeClient.mainDialogue, storeClient.displayName, GetDialog(storeClient.identifier), 1);
             storeClient.mainDialogue.SetEndAction(() =>
                 {
                     if (PlayerStore.Instance.isInjectorIntroduced && !OutOfStockSignHelper.IsInspectableKindTurnedAway("inspectable_injector") && RNG.Roll(50))
@@ -121,14 +120,14 @@ namespace Probably_Starch
             StoreClient storeClient = new()
             {
                 identifier = id,
-                displayName = GetDisplayName(id),
                 spriteName = SpriteDict.GetRandomShadySpriteName(),
                 clientFaction = "FACTION_BLACK_MARKET", // BM is literally in the name.
                 clientIntent = StoreClient.ClientIntent.SELLNBUY
             };
+            SetDisplayName(storeClient);
             storeClient.SetBudget(75, 125);
             storeClient.SetWholesale(15);
-            SetDialog(storeClient.mainDialogue, storeClient.displayName, GetDialog(id), 3);
+            SetDialog(storeClient.mainDialogue, storeClient.displayName, GetDialog(storeClient.identifier), 3);
             storeClient.mainDialogue.SetEndAction(() =>
                 {
                     if (PlayerStore.Instance.isInjectorIntroduced && !OutOfStockSignHelper.IsInspectableKindTurnedAway("inspectable_injector") && RNG.Roll(50))
@@ -174,13 +173,13 @@ namespace Probably_Starch
             StoreClient storeClient = new()
             {
                 identifier = id,
-                displayName = GetDisplayName(id),
                 spriteName = SpriteDict.GetRandomRevSpriteName(),
                 clientFaction = "FACTION_REVOLUTION",
                 clientIntent = StoreClient.ClientIntent.SELL
             };
+            SetDisplayName(storeClient);
             storeClient.SetWholesale(20 + (StoreReputation.GetRevReputation() - 40) / 4); // vanilla revolution discount
-            SetDialog(storeClient.mainDialogue, storeClient.displayName, GetDialog(id), 2);
+            SetDialog(storeClient.mainDialogue, storeClient.displayName, GetDialog(storeClient.identifier), 2);
             storeClient.mainDialogue.SetEndAction(() =>
                 {
                     // "mostly cut product, some junk or starch grade": Big range. I'll just set the interval to [30,60] and call it a day.
