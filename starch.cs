@@ -53,7 +53,7 @@
                 if (item.GetDisplayName().Equals("Junk Chems Sign"))
                 {
                     log.Log("Player owns the junk chems sign!");
-                    manager.AddClient(RNG.GetRandomElement(Clients.JunkClients)()); // needs testing
+                    manager.AddClient(RNG.GetRandomElement(Clients.JunkClients)());
                     /*
                     manager.AddClient(Clients.CreateLowerLevelJunkChemist());
                     manager.AddClient(Clients.CreateUpperLevelJunkPharmacist());
