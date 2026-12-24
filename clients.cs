@@ -24,7 +24,7 @@ namespace Probably_Starch
             string id = "ll_junk_chemist";
             StoreClient storeClient = new()
             {
-                identifier = "lowerLevelJunkChemist",
+                identifier = id,
                 displayName = GetDisplayName(id),
                 spriteName = SpriteDict.GetRandomScientistSpriteName(),
                 clientFaction = "FACTION_LOWER_LEVEL",
@@ -72,7 +72,7 @@ namespace Probably_Starch
             string id = "ul_junk_pharma";
             StoreClient storeClient = new()
             {
-                identifier = "upperLevelJunkPharmacist",
+                identifier = id,
                 displayName = GetDisplayName(id),
                 spriteName = SpriteDict.GetRandomScientistSpriteName(),
                 clientFaction = "FACTION_UPPER_LEVEL",
@@ -120,7 +120,7 @@ namespace Probably_Starch
             string id = "bm_cook";
             StoreClient storeClient = new()
             {
-                identifier = "blackMarketCook",
+                identifier = id,
                 displayName = GetDisplayName(id),
                 spriteName = SpriteDict.GetRandomShadySpriteName(),
                 clientFaction = "FACTION_BLACK_MARKET", // BM is literally in the name.
@@ -173,7 +173,7 @@ namespace Probably_Starch
             string id = "rev_poisoner";
             StoreClient storeClient = new()
             {
-                identifier = "revolutionPoisoner",
+                identifier = id,
                 displayName = GetDisplayName(id),
                 spriteName = SpriteDict.GetRandomRevSpriteName(),
                 clientFaction = "FACTION_REVOLUTION",
