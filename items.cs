@@ -9,7 +9,7 @@ namespace Probably_Starch
                 .SetSpriteAndShapeFromMod("Probably-Starch", "letter_j");
             item.unitValue = 100;
             item.shortDescription = "Attracts less skilled chemists.";
-            item.SetGameItemType(TypeHelper.NOT_FOR_RESALE);
+            //item.SetGameItemType(TypeHelper.NOT_FOR_RESALE);
             return item;
         }
         public static void SpawnSign()
